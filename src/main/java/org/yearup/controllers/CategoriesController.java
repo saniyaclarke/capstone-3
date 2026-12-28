@@ -73,7 +73,10 @@ public class CategoriesController {
     @PostMapping
     public ResponseEntity<Category> addCategory(@RequestBody Category category) {
         // insert the category and return it with status 201 Created
-        return null;
+        if(category.getCategoryId() != 0){//used 0 because getCategory is an int not Integer
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(this.categoryService.create(category));
     }
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
