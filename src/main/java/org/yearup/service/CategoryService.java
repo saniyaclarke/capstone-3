@@ -45,7 +45,8 @@ public class CategoryService
         }
 
         oldCategory.setName(newCategory.getName());
-
+        oldCategory.setDescription(newCategory.getDescription());
+        
         return this.categoryRepository.save(oldCategory);
 
     }

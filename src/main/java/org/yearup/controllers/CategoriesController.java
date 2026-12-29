@@ -21,8 +21,8 @@ import java.util.List;
 @CrossOrigin
 @RestController
 public class CategoriesController {
-    private CategoryService categoryService;
-    private ProductService productService;
+    private final CategoryService categoryService;
+    private final ProductService productService;
 
 
     // create an Autowired constructor to inject the categoryService and productService
@@ -35,6 +35,7 @@ public class CategoriesController {
 
     // add the appropriate annotation for a get action
     @GetMapping
+    @PreAuthorize("permitAll()")
     public List<Category> getAll() {
 
 
@@ -44,6 +45,7 @@ public class CategoriesController {
 
     // add the appropriate annotation for a get action
     @GetMapping("/{id}")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<Category> getById(@PathVariable int id) {
         // get the category by id
         Category category = this.categoryService.getById(id);
@@ -58,6 +60,7 @@ public class CategoriesController {
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
     @GetMapping("/{categoryId}/products")
+    @PreAuthorize("permitAll()")
     public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId) {
         // get a list of product by categoryId
         Category category = this.categoryService.getById(categoryId);
@@ -65,17 +68,17 @@ public class CategoriesController {
             return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
         List<Product> products = this.productService.listByCategoryId(categoryId);
-            return ResponseEntity.status(HttpStatus.OK).body(products);
+        return ResponseEntity.status(HttpStatus.OK).body(products);
 
-        }
+    }
 
     // add annotation to call this method for a POST action
     // add annotation to ensure that only an ADMIN can call this function
-    @PreAuthorize("hasRole ('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public ResponseEntity<Category> addCategory(@RequestBody Category category) {
         // insert the category and return it with status 201 Created
-        if(category.getCategoryId() != 0 || category.getName() == null){//used 0 because getCategory is an int not Integer, want the id to be zero when adding so thats why we check for when it isn't for the exception
+        if (category.getCategoryId() != 0 || category.getName() == null) {//used 0 because getCategory is an int not Integer, want the id to be zero when adding so thats why we check for when it isn't for the exception
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(this.categoryService.create(category));
@@ -83,32 +86,32 @@ public class CategoriesController {
 
     // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    @PreAuthorize("hasRole ('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category newCategory) {
         // update the category by id and return the updated category (200 OK)
         if (newCategory.getCategoryId() != 0 && newCategory.getCategoryId() != id) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
-        if(newCategory.getName() == null){
+        if (newCategory.getName() == null) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         Category savedCategory = null;
 
-            try {
-                savedCategory = this.categoryService.update(id, newCategory);
-            } catch (EntityNotFoundException e) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
-            }
+        try {
+            savedCategory = this.categoryService.update(id, newCategory);
+        } catch (EntityNotFoundException e) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
+        }
 
-            return ResponseEntity.status(HttpStatus.OK).body(savedCategory);
+        return ResponseEntity.status(HttpStatus.OK).body(savedCategory);
 
     }
 
 
     // add annotation to call this method for a DELETE action - the url path must include the categoryId
     // add annotation to ensure that only an ADMIN can call this function
-    @PreAuthorize("hasRole ('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id) {
         // delete the category by id and return status 204 No Content
@@ -123,6 +126,6 @@ public class CategoriesController {
         //return ResponseEntity.noContent().build();
     }
 
-    }
+}
 
 

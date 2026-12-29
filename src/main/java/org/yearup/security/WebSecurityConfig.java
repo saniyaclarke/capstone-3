@@ -62,9 +62,9 @@ public class WebSecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/categories", "/categories/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT,"/categories", "/categories/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE,"/categories", "/categories/**").hasRole("ADMIN")
+//                        .requestMatchers(HttpMethod.POST,"/categories", "/categories/**").hasRole("ADMIN")
+//                        .requestMatchers(HttpMethod.PUT,"/categories", "/categories/**").hasRole("ADMIN")
+//                        .requestMatchers(HttpMethod.DELETE,"/categories", "/categories/**").hasRole("ADMIN")
                         .anyRequest().permitAll())
 
                 .addFilterBefore(new JWTFilter(tokenProvider), UsernamePasswordAuthenticationFilter.class);
