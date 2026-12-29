@@ -3,7 +3,6 @@ package org.yearup.controllers;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
@@ -74,7 +73,7 @@ public class CategoriesController {
     @PostMapping
     public ResponseEntity<Category> addCategory(@RequestBody Category category) {
         // insert the category and return it with status 201 Created
-        if(category.getCategoryId() != 0){//used 0 because getCategory is an int not Integer
+        if(category.getCategoryId() != 0 || category.getName() == null){//used 0 because getCategory is an int not Integer, want the id to be zero when adding so thats why we check for when it isn't for the exception
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(this.categoryService.create(category));
