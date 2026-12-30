@@ -33,11 +33,11 @@ public class ProductsController
         return productService.search(categoryId, minPrice, maxPrice, subCategory);
     }
 
-    @GetMapping("{id}")
+    @GetMapping("{productId}")
     @PreAuthorize("permitAll()")
-    public Product getById(@PathVariable int id)
+    public Product getById(@PathVariable int productId)
     {
-        Product product = productService.getById(id);
+        Product product = productService.getById(productId);
 
         if (product == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
@@ -53,24 +53,24 @@ public class ProductsController
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
-    @PutMapping("{id}")
+    @PutMapping("{productId}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public Product updateProduct(@PathVariable int id, @RequestBody Product product)
+    public Product updateProduct(@PathVariable int productId, @RequestBody Product product)
     {
-        if (productService.getById(id) == null)
+        if (productService.getById(productId) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
-        return productService.update(id, product);
+        return productService.update(productId, product);
     }
 
-    @DeleteMapping("{id}")
+    @DeleteMapping("{productId}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
-    public ResponseEntity<Void> deleteProduct(@PathVariable int id)
+    public ResponseEntity<Void> deleteProduct(@PathVariable int productId)
     {
-        if (productService.getById(id) == null)
+        if (productService.getById(productId) == null)
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
 
-        productService.delete(id);
+        productService.delete(productId);
         return ResponseEntity.noContent().build();
     }
 }
