@@ -76,10 +76,13 @@ public class CategoriesController {
     // add annotation to ensure that only an ADMIN can call this function
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
-    public ResponseEntity<Category> addCategory(@RequestBody Category category) {
+    public ResponseEntity<?> addCategory(@RequestBody Category category) {
         // insert the category and return it with status 201 Created
-        if (category.getCategoryId() != 0 || category.getName() == null) {//used 0 because getCategory is an int not Integer, want the id to be zero when adding so thats why we check for when it isn't for the exception
+        if (category.getCategoryId() != 0) {//used 0 because getCategory is an int not Integer, want the id to be zero when adding so thats why we check for when it isn't for the exception
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+        if (category.getName() == null || category.getName().isBlank()){
+            return ResponseEntity.badRequest().body("You can't create a category with a blank name");
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(this.categoryService.create(category));
     }
@@ -88,13 +91,13 @@ public class CategoriesController {
     // add annotation to ensure that only an ADMIN can call this function
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{categoryId}")
-    public ResponseEntity<Category> updateCategory(@PathVariable int categoryId, @RequestBody Category newCategory) {
+    public ResponseEntity<?> updateCategory(@PathVariable int categoryId, @RequestBody Category newCategory) {
         // update the category by id and return the updated category (200 OK)
         if (newCategory.getCategoryId() != 0 && newCategory.getCategoryId() != categoryId) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
-        if (newCategory.getName() == null) {
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        if (newCategory.getName() == null || newCategory.getName().isBlank()) {
+            return ResponseEntity.badRequest().body("You can't update a category with and have the name blank");
         }
         Category savedCategory = null;
 

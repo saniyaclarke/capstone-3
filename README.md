@@ -42,6 +42,7 @@ I tested everything in Insomnia and double-checked the results directly in MySQL
 - **Bug Fix & UI Check**: Removed the `isFeatured` filter in `ProductService.search` and matched DevTools Network counts to SQL (`cat=3&maxPrice=58`).
 
 ## Project Structure
+```text
 capstone-starter-files/
 ├───capstone-api-starter/
 │   ├───database/
@@ -76,3 +77,4 @@ capstone-starter-files/
 │   ├───lib/
 │   └───services/
 └───templates/
+```
