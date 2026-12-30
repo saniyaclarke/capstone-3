@@ -97,7 +97,7 @@ public class CategoriesController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
         if (newCategory.getName() == null || newCategory.getName().isBlank()) {
-            return ResponseEntity.badRequest().body("You can't update a category with and have the name blank");
+            return ResponseEntity.badRequest().body("You can't update a category with and leave the name blank");
         }
         Category savedCategory = null;
 
