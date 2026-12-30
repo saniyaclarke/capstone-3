@@ -12,8 +12,8 @@ I tested everything in Insomnia and double-checked the results directly in MySQL
 - Maven
 - Insomnia (for API testing) //checking endpoints
 
-## Setup & Installation
-//1. Clone the repository.
+## Setup & Installation (How to run)
+1. Clone the repository. //Done for Frontend to track changes
 2. Run the database script in MySQL Workbench to create and send to the database.
 3. Update `src/main/resources/application.properties` with your MySQL credentials.
 4. Run `ECommerceApplication` in IntelliJ IDEA (starts on `http://localhost:8080`).
@@ -21,14 +21,58 @@ I tested everything in Insomnia and double-checked the results directly in MySQL
 ## API Endpoints
 ### Categories
 - `GET /categories` – Get all categories (`200 OK`)
-- `GET /categories/{id}` – Get a category by ID (`200 OK , `404 NOT FOUND`)
-- `GET /categories/{id}/products` – Get all products in a category  (`200 OK , `404 NOT FOUND`)
+- `GET /categories/{categoryId}` – Get a category by ID (`200 OK , `404 NOT FOUND`)
+- `GET /categories/{categoryId}/products` – Get all products in a category  (`200 OK , `404 NOT FOUND`)
 - `POST /categories` – Create a new category (`201 CREATED`)
-- `PUT /categories/{id}` – Update a category (`200 OK`, `204 NO CONTENT`, `404 NOT FOUND`)
-- `DELETE /categories/{id}` – Delete a category (`204 NO CONTENT`, `404 NOT FOUND`) 
+- `PUT /categories/{categoryId}` – Update a category (`200 OK`, `204 NO CONTENT`, `404 NOT FOUND`)
+- `DELETE /categories/{categoryId}` – Delete a category (`204 NO CONTENT`, `404 NOT FOUND`) 
 
 ### Products
-- (List the product endpoints you verified in Insomnia here)
+- `GET /products` – Get all products, with optional `cat`, `minPrice`, and `maxPrice` filters (`200 OK`)
+- `GET /categories/{categoryId}/products` – Get all products in a category (`200 OK`, `404 NOT FOUND`)
+- `POST /products` – Create a new product as `ADMIN` (`201 CREATED`, `401`/`403` if unauthorized)
+- `PUT /products/{productId}` – Update a product in place as `ADMIN` (`200 OK`, `204 NO CONTENT`, `401`/`403` if unauthorized)
+- `DELETE /products/{productId}` – Delete a product as `ADMIN` (`204 NO CONTENT`, `404 NOT FOUND`, `401`/`403` if unauthorized)
 
 ## Features / Notes
-- Mention anything worth highlighting (e.g., REST status codes verified: `200`, `201`, `204`, `404`, and MySQL verification).
+
+- **REST API & Auth**: Spring Boot CRUD on port `8080` (`CategoriesController`, `ProductService.search` with `cat`, `minPrice`, `maxPrice`), JWT `/register` & `/login`, and `ADMIN` role rules.
+- **Http Status Codes (Insomnia)**: Verified `200`, `201`, `204`, `403`, and `404`.
+- **MySQL Checks**: Verified `clothingstore` tables, row counts, foreign keys/orphans, `hashed_passwords`, and category `2` (`Bottoms`) recovery.
+- **Bug Fix & UI Check**: Removed the `isFeatured` filter in `ProductService.search` and matched DevTools Network counts to SQL (`cat=3&maxPrice=58`).
+
+## Project Structure
+capstone-starter-files/
+├───capstone-api-starter/
+│   ├───database/
+│   ├───src/
+│   │   ├───main/
+│   │   │   ├───java/
+│   │   │   │   └───org/
+│   │   │   │       └───yearup/
+│   │   │   │           ├───controllers/
+│   │   │   │           ├───models/
+│   │   │   │           │   └───authentication/
+│   │   │   │           ├───repository/
+│   │   │   │           ├───security/
+│   │   │   │           │   └───jwt/
+│   │   │   │           └───service/
+│   │   │   └───resources/
+│   │   │       └───static/
+│   │   └───test/
+│   │       ├───java/
+│   │       │   └───org/
+│   │       │       └───yearup/
+│   │       │           └───repository/
+│   │       └───resources/
+│   └───pom.xml
+└───capstone-web-applications/
+└───capstone-client-clothingstore/
+├───css/
+│   └───lib/
+├───images/
+│   └───products/
+├───js/
+│   ├───lib/
+│   └───services/
+└───templates/
