@@ -40,5 +40,22 @@ public class ShoppingCartService
        return cart ;
     }
 
+public void addProductToCart(int userId, int productId){
+        CartItem existing = shoppingCartRepository.findByUserIdAndProductId(userId, productId);
+
+        CartItem item = new CartItem();
+        if(existing == null){
+            item.setUserId(userId);
+            item.setProductId(productId);
+            item.setQuantity(1);
+            shoppingCartRepository.save(item);
+        }
+        else {
+            existing.setQuantity(existing.getQuantity() + 1);
+            shoppingCartRepository.save(existing);
+
+        }
+}
+
     // add additional methods here
 }
