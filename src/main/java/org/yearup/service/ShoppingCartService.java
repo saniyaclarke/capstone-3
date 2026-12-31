@@ -55,6 +55,7 @@ public void addProductToCart(int userId, int productId){
             shoppingCartRepository.save(existing);
 
         }
+
 }
 
     // add additional methods here
