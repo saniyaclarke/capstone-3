@@ -14,7 +14,7 @@ I tested everything in Insomnia and double-checked the results directly in MySQL
 
 ## Setup & Installation (How to run)
 1. Clone the repository. 
-2. Run the database script in MySQL Workbench to create and send to the database.
+2. Run create_database_clothingstore.sql in MySQL Workbench to create and send to the database.
 3. Update `src/main/resources/application.properties` with your MySQL credentials.
 4. Run `ECommerceApplication` in IntelliJ IDEA (starts on `http://localhost:8080`).
 
@@ -48,6 +48,17 @@ I tested everything in Insomnia and double-checked the results directly in MySQL
 - **Completed (Phases 1–2):** Auth (`/register`, `/login`), Categories CRUD, Products CRUD & filtering (`cat`, `minPrice`, `maxPrice`).
 - **In Progress (Phase 3):** Shopping Cart endpoints (`ShoppingCartService` and `ShoppingCartController`).
 - **Planned (Phase 4):** Orders / Checkout endpoints (not yet implemented).
+
+## Storefront Walkthrough
+[Storefront Walkthrough / Frontend Repo](https://github.com/saniyaclarke/ecommerce-clothing-frontend)
+
+
+![img.png](img.png)
+
+
+
+
+
 
 ## Project Structure
 ```text
